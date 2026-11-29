@@ -1902,3 +1902,23 @@ projection, not below it; the model already discounts one-game spikes by
 about the right amount. DFF shows no over-reaction either (if anything the
 opposite, not significant). Seventh feature-shaped idea to land at zero, and
 a useful one: it rules out a correction that would have made ranking worse.
+
+## 43. Kicker captains in Showdown cash builds: keep them (2026-11-29)
+
+The floor view likes kickers -- they nearly always score something -- and
+in low-total games the cash build had begun to CAPTAIN one (week 12: Jason
+Sanders in NYJ @ MIA, Andre Szmyt in LV @ CLE). A kicker's ceiling is low,
+so the 1.5x slot looked wasted. `scripts/showdown_kicker_captain.py` built
+the cash lineup on every finished Showdown slate twice, as built and with
+kickers barred from captain (still allowed at FLEX):
+
+    1,481 slates; the as-built lineup captained a kicker on 61 (4.1%)
+    on those 61: actual score +1.63 for the kicker captain, higher on 37/60
+                 (p=0.15); cash 91.8% vs 85.2% against the sampled field,
+                 kicker captain better on 6 of the 8 slates that differ
+                 (p=0.29)
+
+Barring the kicker never helped. Kept as built; not a rule to FORCE one.
+The first report printed 1.6% for both builds: the cash columns were object
+dtype (blank on slates without a kicker captain) and their mean came out
+wrong. Fixed by casting before averaging.
