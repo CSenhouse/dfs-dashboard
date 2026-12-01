@@ -1922,3 +1922,39 @@ Barring the kicker never helped. Kept as built; not a rule to FORCE one.
 The first report printed 1.6% for both builds: the cash columns were object
 dtype (blank on slates without a kicker captain) and their mean came out
 wrong. Fixed by casting before averaging.
+
+## 44. Showdown fields bunch on one lineup, and that lineup is profitable (2026-12-01)
+
+`scripts/showdown_bunching.py`, 26 Showdown double-ups with counted exports
+(1,249 entries), every entry paid what DraftKings actually paid it --
+including SPLIT payouts when a block of identical lineups ties across the
+cash line (counting a tie on the line as a cash first made the block look
+like a 92% winner).
+
+    the average entry returned        $0.87 per $1 (the rake)
+    the most common lineup            share median 32%, 11-77%, over 40% in 9
+                                      returned $1.18 per $1: full 2x in 8,
+                                      split on the line in 15, nothing in 3
+
+    return by players shared with the most common lineup:
+      0-3 of 6    607 entries   $0.63-0.72
+      4 of 6      152           $0.97
+      5 of 6       52           $1.15
+      6 of 6      438           $1.09
+    ours          26 entries    $1.08, median 3/6 shared
+
+The consensus lineup is the best single bet in these fields, and entries
+far from it lose well beyond the rake. Ours are an exception -- far from the
+block (median 3 of 6) yet returning $1.08 against $0.67 for entries that
+distance away -- which suggests the projections are adding something, but
+26 entries cannot separate that from luck.
+
+Two cautions. The block is chalk BEFORE lock only in aggregate: we cannot see
+it, so using this means predicting it, and the same handful of regular
+entrants submit it in contest after contest (it looks like the output of a
+popular optimizer or projection source). And when a block is larger than
+the paid places it can only split the prize: 0.3-0.9x in four of the five
+contests where it held over 55%.
+
+Next: does our own build, or an optimizer run on DFF's numbers alone,
+reproduce the block? If one does, the block is predictable.
