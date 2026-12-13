@@ -76,3 +76,8 @@ season,week,games,kind,paid_pct,line,draft_group,contest_id,contest,entries,entr
 2026,12,9,classic,0.4352,116.52,157066,198126938,NFL Single Entry $5 Double Up,2298,5,"paid 1000 (43.5%); cash lineup B (Model, average view) scored 106.12, rank 1453, missed by 10.4. Chase Brown 4.0, Henry 9.6"
 2026,12,9,classic,0.4350,116.52,157066,198126937,NFL Single Entry $5 Double Up,3448,5,"paid 1500 (43.5%); cash lineup B scored 106.12, rank 2224, missed by 10.4"
 2026,13,1,showdown,0.4355,71.6,157403,198416941,$1 Showdown Double Up (KC @ LAR),62,1,"paid 27; Blend cash build with Walker (Q) and Butker ruled out, Mahomes CPT, scored 70.84, rank 45, missed by 0.76. One lineup was 53% of the field"
+2026,13,1,showdown,0.4348,90.0,157404,198431211,$1 Showdown Double Up (JAX @ CHI),23,1,"paid 10; Blend cash build, Caleb Williams CPT, scored 75.8, rank 16, missed by 14.2. Odunze 32.9 not rostered"
+2026,13,1,showdown,0.4348,82.35,157410,198431250,$1 Showdown Double Up (WAS @ TEN),23,1,"paid 10; Blend cash build, Daniels CPT (0.4), scored 61.4, rank 17, missed by 21.0"
+2026,13,1,showdown,0.4348,80.27,157412,198452194,$1 Showdown Double Up (MIA @ DEN),23,1,"paid 10; Blend cash build, Bo Nix CPT, scored 92.43, rank 3, CASHED by 12.2"
+2026,13,1,showdown,0.4348,129.53,157414,198452227,$1 Showdown Double Up (CAR @ MIN),23,1,"paid 10; Blend cash build, Cousins CPT, scored 92.92, rank 19, missed by 36.6. Jefferson 43.9 not rostered"
+2026,13,1,showdown,0.4355,83.02,157413,198452865,$1 Showdown Double Up (BUF @ NE),62,1,"paid 27; Blend cash build, Josh Allen CPT, scored 76.92, rank 49, missed by 6.1"
