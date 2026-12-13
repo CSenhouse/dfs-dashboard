@@ -31,6 +31,7 @@ GROUPS = {
     "vacated": ("vac_",),
     # exact names: "temp" as a substring would also drop attempts_r3
     "weather": ("=temp", "=wind"),
+    "consistency": ("pts_",),
 }
 
 

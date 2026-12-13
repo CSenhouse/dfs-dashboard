@@ -1958,3 +1958,29 @@ contests where it held over 55%.
 
 Next: does our own build, or an optimizer run on DFF's numbers alone,
 reproduce the block? If one does, the block is predictable.
+
+## 45. A player's own consistency: no help as a model input (2026-12-13)
+
+The user's best early-season weeks were hand-built by reading each player's
+game log for CONSISTENCY -- how often he clears a decent score, how bad his
+down weeks are -- not just his projection. The model saw a player's recent
+average but never how his scores spread. Three inputs over his last six
+appearances, shifted (pts_sd_r6, pts_min_r6, pts_cv_r6; at least three
+games, so 42% coverage), tested twice, paired on 99 identical weeks:
+
+    mean model (scripts/ablate.py --group consistency)
+        spearman +0.0001, better in 52/99 (p=0.40); lineup -1.3 (p=0.58)
+    quantile views (scripts/ablate_quantile.py, pinball loss)
+        q30   better in 53/99 (p=0.53)
+        q70   WORSE in 64/99 (p=0.002)
+
+No gain anywhere and a measurable loss at q70: six games is too few to
+estimate a player's spread, so the inputs mostly add noise, and the model's
+existing context (role, salary, position, Vegas) already predicts the range
+about as well as anything in them. Removed; features.py is unchanged.
+Eighth feature idea to land at zero. It does not say reading consistency by
+eye is useless -- judgment can combine it with news the model never sees --
+which is what the hand-built lineup tracking is for.
+
+Coverage seen in passing: the q30 model's actuals land below it 35% of the
+time against a target of 30%, so the floor runs slightly high.
