@@ -2017,3 +2017,19 @@ Payouts here count an unfilled field at its full payout count: DK paid
 10 on an 18-entry HOU @ WAS double-up built for 23 (confirmed by the user),
 so observed_cash_lines rows for short fields were corrected to 10 (23-cap)
 and 27 (62-cap). That turned HOU @ WAS week 14 into a cash.
+
+## 47. A Showdown DST facing its own offense: no effect (2026-12-19)
+
+`scripts/showdown_dst_conflict.py`. The cash build adds player floors
+independently, so it can roster a DST beside the QB/skill players it is
+facing (the Vikings DST with Gibbs and Goff, DET @ MIN 2026 week 15). Over
+1,526 walk-forward Showdown slates the as-built cash lineup did that on 12.4%.
+On the 189 scored, rebuilding without that DST:
+
+    cash (modelled field)   80.4% with the DST vs 80.4% without; differ on 36, 18-18
+    actual score            -0.62 for keeping the DST, higher on 92/185 (p=0.50)
+    by opposing players     1: -0.42 (99)   2: -1.17 (68)   3: +0.96 (19)
+
+A null in both directions: the hedge neither protects the floor nor costs the
+lineup anything measurable. No optimizer rule. Removing the DST is a free
+choice when it makes a lineup easier to root for, not an edge.
