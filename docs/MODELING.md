@@ -1993,8 +1993,8 @@ projection is optimized (no rules; a min-one-QB rule changed nothing) and
 compared with the field's most common lineup (the block, section 44).
 
     DFF file          n   DFF lineup == block   DFF ret   ours ret   block ret
-    single-game      20        10 / 20           $1.19     $1.00      $1.35
-    week (no K)      22         4 / 22           $0.72     $0.91      $1.05
+    single-game      20        10 / 20           $1.20     $1.00      $1.41
+    week (no K)      22         4 / 22           $0.81     $1.00      $1.15
 
 With a single-game file -- the one with kickers -- DFF's optimal lineup WAS
 the block in half the contests, and shared 4.2 of 6 players with it on
@@ -2002,8 +2002,8 @@ average across all 42. Week files cannot reproduce it: the block holds a
 kicker in half the games and a Classic sheet has none.
 
 When DFF's lineup was the block (14 contests) it held 32% of the field and
-returned $1.36 per $1; our entry returned $0.57 there. When it was not (28),
-DFF's lineup returned $0.74, the block $1.11 and ours $1.14 -- the block then
+returned $1.38 per $1; our entry returned $0.57 there. When it was not (28),
+DFF's lineup returned $0.81, the block $1.22 and ours $1.21 -- the block then
 came from somewhere else (a later DFF update, or another site).
 
 Head to head on single-game files, DFF's lineup beat ours in 7 contests and
@@ -2012,3 +2012,8 @@ establish is that the crowd's lineup is PREDICTABLE half the time from a file
 we already download. Next: score DFF's optimal lineup as a paper entry in
 every Showdown with a single-game file (the export holds the whole field, so
 it costs nothing) and decide on more weeks.
+
+Payouts here count an unfilled field at its full payout count: DK paid
+10 on an 18-entry HOU @ WAS double-up built for 23 (confirmed by the user),
+so observed_cash_lines rows for short fields were corrected to 10 (23-cap)
+and 27 (62-cap). That turned HOU @ WAS week 14 into a cash.
