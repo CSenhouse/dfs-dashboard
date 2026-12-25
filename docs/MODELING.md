@@ -2066,3 +2066,38 @@ Practice: two different lineups (A and B, as now) keep nearly all the expected
 value and halve the all-or-nothing weeks. Do not go to three or four distinct
 lineups for the same money; one lineup everywhere is the maximum-EV choice
 when the bankroll can absorb losing the whole week.
+
+## 49. Leaning double-up lineups toward the crowd, on real fields (2026-12-25)
+
+Our entered double-ups (weeks 6-15, 37 entries, 7 cashed) were less owned
+than ~80% of their fields on average (21st percentile) and finished at the
+39th percentile, while chalkier entries outscored the rest in most weeks
+(score/ownership rank correlation +0.23 on average, +0.4 to +0.7 in weeks 9,
+11, 14, 15). `scripts/chalk_tilt.py` rebuilds every slate with counted
+double-up ownership (10) with objective = projection + tilt x 10 x predicted
+ownership (leave-one-slate-out, pre-lock inputs), scored on what happened
+against every real double-up line that week:
+
+    source  tilt   weeks cashed   mean margin vs line   real ownership sum
+    Model    0        4/10             -7.4                  2.10
+    Model    1        6/10             +0.1                  3.54
+    Model    8        7/10             +0.6                  3.88
+    Blend    0        5/10             +3.6                  3.17
+    Blend    1-2      7/10             +1.4 to +1.9          3.6
+    Blend    4-8      5-6/10           -3.5                  3.8-3.9
+
+Two readings. The Model alone is the contrarian one: its untilted lineup held
+the least-owned players and did worst; any tilt brought it level with the
+Blend. The Blend already leans toward the crowd (DFF is much of the field's
+source) and a light tilt adds little -- more weeks cashed, a smaller mean
+margin, both inside ten-week noise (one +40 week decides the margin). Heavy
+tilt hurts both.
+
+Second: rebuilt today, the untilted Blend clears 5 of 10 real lines with a
+positive mean margin, against 7 of 37 entries actually cashed. Most of the
+gap is the floor view in weeks 6-11 (section 41), hand swaps, and the
+vacated-opportunity features (38) that did not exist then -- so the current
+build is not the one that produced the record.
+
+Practice: keep A on the Blend; give B a light crowd tilt (1) on the Model,
+which keeps the two sources apart while removing the Model's contrarian lean.
