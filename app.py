@@ -214,7 +214,8 @@ def build_lineups(pool: pd.DataFrame, showdown: bool, n: int, min_diff: int,
                   stack_n: int, min_salary: int, max_exposure: float,
                   locks: list[int], bans: list[int], back_n: int = 0,
                   captain: int | None = None,
-                  rules: dict | None = None) -> list[pd.DataFrame]:
+                  rules: dict | None = None,
+                  objective: str = "projection") -> list[pd.DataFrame]:
     """One entry point for both formats, so the lineups shown and the lineups
     simulated cannot drift apart.
 
@@ -232,7 +233,7 @@ def build_lineups(pool: pd.DataFrame, showdown: bool, n: int, min_diff: int,
             min_salary=min_salary, captain=captain, **(rules or {}),
         )
     return optimizer.optimize(
-        pool, objective="projection", n_lineups=n, stack_qb_with=stack_n,
+        pool, objective=objective, n_lineups=n, stack_qb_with=stack_n,
         bring_back=back_n, min_difference=min_diff, max_exposure=max_exposure,
         locks=locks, bans=bans, min_salary=min_salary,
     )
@@ -703,8 +704,29 @@ with st.sidebar.expander("More constraints"):
                  "(0.92x, p=0.83) and cost 11 points of cash rate. It buys "
                  "tail, so use it only where the tail is paid.",
         )
+        # Lean toward the crowd: the optimizer chooses exactly where our
+        # projection disagrees with the field, and on real double-ups those
+        # disagreements lost (docs/MODELING.md 49). The objective gains
+        # `lean` points per 10% projected ownership; the projection shown is
+        # untouched. Default 1 for the Model alone in cash, 0 elsewhere --
+        # the Blend already leans that way through DFF.
+        _lean_col = OWN_COL.get(_view_col)
+        if _lean_col in cur.columns and cur[_lean_col].notna().any():
+            crowd_lean = st.slider(
+                "Lean toward the crowd", 0.0, 4.0,
+                1.0 if (contest.startswith("Cash") and _src == "Model")
+                else 0.0, 0.5, key=f"lean_{contest}_{_src}",
+                help="Adds this many points per 10% projected ownership to "
+                     "what the optimizer maximizes (the projection shown is "
+                     "unchanged). On 10 real double-up weeks the Model alone "
+                     "cashed 4/10 untilted and 6/10 at 1; the Blend 5/10 at "
+                     "0 and 7/10 at 1-2; 4 or more hurt both.",
+            )
+        else:
+            crowd_lean = 0.0
     else:
         stack_n = back_n = 0
+        crowd_lean = 0.0
         use_rules = st.toggle(
             "Apply tested Showdown rules", value=True,
             help="On: at least one QB in every lineup; in tournaments, "
@@ -786,6 +808,13 @@ if locks:
     forced["projection"] = forced["projection"].fillna(0.0)
     pool = pd.concat([pool[~pool["player_dk_id"].isin(locks)], forced])
 pool = pool.reset_index(drop=True)
+_objective = "projection"
+if crowd_lean > 0:
+    pool["objective"] = (pool["projection"]
+                         + crowd_lean * 10 * pool[_lean_col].fillna(0.0))
+    _objective = "objective"
+    st.sidebar.caption(f"Leaning toward the crowd: +{crowd_lean:g} points per "
+                       "10% projected ownership in the optimizer.")
 
 _dropped = len(cur) - len(pool)
 if _dropped > 0:
@@ -795,7 +824,8 @@ if _dropped > 0:
 # position slots, captain at 1.5x points and 1.5x salary.
 built = build_lineups(pool, is_showdown, n_lineups,
                       CONTESTS[contest]["min_diff"], stack_n, min_salary,
-                      max_exposure, locks, bans, back_n, captain_id, sd_rules)
+                      max_exposure, locks, bans, back_n, captain_id, sd_rules,
+                      _objective)
 rules_dropped = False
 if not built and sd_rules:
     built = build_lineups(pool, is_showdown, n_lineups,
@@ -973,13 +1003,20 @@ with tab_lu:
                 "against a sum like this one. Use it to rank lineups, not to "
                 "predict a score."
             )
-        if contest == "Cash / double-up":
+        if contest == "Cash / double-up" and is_showdown:
             b.caption(
-                "This total adds nine individual 30th-percentile outcomes, "
-                "which is **not** the lineup's 30th percentile -- nine "
+                "This total adds six individual 30th-percentile outcomes, "
+                "which is **not** the lineup's 30th percentile -- six "
                 "players rarely all hit their floor at once, so the real "
                 "lineup floor is higher. The **Lineup value** tab computes "
                 "the lineup's own range instead of adding up the players'."
+            )
+        elif contest == "Cash / double-up":
+            b.caption(
+                "This total adds nine players' averages -- what the lineup "
+                "scores over many runs. Compare it with recent double-up "
+                "lines (they have ranged roughly 115-175); the **Lineup "
+                "value** tab shows the lineup's whole range."
             )
     if n_lineups > 1 and built:
         st.subheader("Exposure")
