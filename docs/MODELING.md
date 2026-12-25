@@ -2033,3 +2033,36 @@ On the 189 scored, rebuilding without that DST:
 A null in both directions: the hedge neither protects the floor nor costs the
 lineup anything measurable. No optimizer rule. Removing the DST is a free
 choice when it makes a lineup easier to root for, not an edge.
+
+## 48. One lineup in every double-up, or several? (2026-12-25)
+
+`scripts/doubleup_portfolio.py`: 93 walk-forward weeks, N double-ups filled
+with lineup #1 every time ("same") or with the optimizer's next lineups at
+min_difference 1 / 3 / 5 ("next best" / "diverse" / "spread"), all against
+one 99-opponent optimizing field (section 41's), 43 paid at 2x:
+
+    N  strategy     return/$1   sd     week lost   lost ALL   shared players
+    1  same           1.226    0.98      38.7%      38.7%         9
+    2  next best      1.226    0.89      30.1%      30.1%        6.9
+    2  spread         1.204    0.76      20.4%      20.4%        4.0
+    3  diverse        1.176    0.77      39.8%      20.4%        5.7
+    3  spread         1.176    0.68      39.8%      12.9%        4.0
+    4  next best      1.177    0.79      34.4%      21.5%        6.7
+    4  spread         1.172    0.61      24.7%       7.5%        4.0
+
+Paired against "same": every alternative costs 0 to 7.5 cents per $1; only
+N=3 diverse (-0.050, p=0.006) and N=3 spread (-0.050, p=0.017) are
+significant. Every alternative cuts the risk a lot -- the share of weeks that
+lose everything falls from 39% to 20% with two lineups and to 7.5% with four
+well-separated ones. Lineups #2-#4 are close enough to #1 that a second
+lineup is nearly free; by the third and fourth the cost becomes measurable.
+
+Not tested here: which projection is right. Every lineup in this test comes
+from one projection, so it says nothing about the Model/Blend split, whose
+point is that we do not know which source is better. The modelled field is
+softer than a real one, so absolute returns run high; read the differences.
+
+Practice: two different lineups (A and B, as now) keep nearly all the expected
+value and halve the all-or-nothing weeks. Do not go to three or four distinct
+lineups for the same money; one lineup everywhere is the maximum-EV choice
+when the bankroll can absorb losing the whole week.
